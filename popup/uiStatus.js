@@ -1,5 +1,5 @@
 /**
- * Chrome EQ & Volume Boost
+ * Heliosphere
  * Copyright (c) 2025-2026 Jussi Torres
  * Licensed under the MIT License.
  *
@@ -62,9 +62,11 @@ export const uiStatus = {
             }
             if (takeOverBtn) takeOverBtn.classList.add('hidden');
             if (toggleLabel) {
-                toggleLabel.textContent = msg.replace(/\.$/, "");
+                const cleanDisabled = msg.replace(/\.$/, "");
+                toggleLabel.textContent = cleanDisabled;
                 toggleLabel.classList.add('label-disabled');
                 toggleLabel.classList.remove('label-enabled');
+                try { localStorage.setItem("syncDisabledLabel", cleanDisabled); } catch (e) { }
             }
             sliders.forEach(s => s.disabled = true);
             if (resetBtn) resetBtn.disabled = true;
@@ -80,9 +82,11 @@ export const uiStatus = {
             if (resetBtn) resetBtn.disabled = false;
 
             if (toggleLabel) {
-                toggleLabel.textContent = i18n.t("toggle_label") || "Extension Enabled";
+                const enabledText = i18n.t("toggle_label") || "Extension Enabled";
+                toggleLabel.textContent = enabledText;
                 toggleLabel.classList.remove('label-disabled');
                 toggleLabel.classList.add('label-enabled');
+                try { localStorage.setItem("syncEnabledLabel", enabledText); } catch (e) { }
             }
         } else {
             // Keep them safely locked (disabled) during "Initializing..." or conflicts
