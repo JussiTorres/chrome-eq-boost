@@ -697,7 +697,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    function refreshUI() {
+    async function refreshUI() {
         // Guard: If currently in tab conflict mode, preserve the Take Over button & conflict state
         if (container && container.classList.contains("conflict")) {
             if (takeOverBtn) {
@@ -707,12 +707,19 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
+        const isCurrentEnabled = earlyToggle.checked;
+
+        // If disabled, update labels & localStorage caches immediately without waiting on offscreen ping
+        if (!isCurrentEnabled) {
+            await uiStatus.update(false, false);
+            return;
+        }
+
         safeSend({ type: "TARGET_OFFSCREEN_PING" }, async (res) => {
-            const isCurrentEnabled = earlyToggle.checked;
-            if (isCurrentEnabled && res && res.success) {
+            if (earlyToggle.checked && res && res.success) {
                 await uiStatus.update(true, true, res.audioDetected, isMarqueeEnabled);
             } else {
-                await uiStatus.update(false, isCurrentEnabled);
+                await uiStatus.update(false, earlyToggle.checked);
             }
         });
     }
