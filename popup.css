@@ -1,5 +1,5 @@
 /**
- * Chrome EQ & Volume Boost
+ * Heliosphere
  * Copyright (c) 2025-2026 Jussi Torres
  * Licensed under the MIT License.
  *
@@ -240,10 +240,36 @@ input[type="range"]::-webkit-slider-thumb {
     margin-bottom: 0px;
 }
 
+/* === Multipurpose Static Viewport (143x32) === */
+.header-viewport {
+    width: 143px;
+    height: 32px;
+    min-width: 143px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.header-viewport>img,
+.header-viewport>svg,
 .brand-logo {
-    max-height: 32px;
+    height: 100%;
     width: auto;
-    max-width: 70%;
+    max-width: none;
+    display: block;
+    flex-shrink: 0;
+}
+
+.header-viewport>.brand-logo-custom,
+body.custom-theme .header-viewport>.brand-logo {
+    display: none;
+}
+
+body.custom-theme .header-viewport>.brand-logo-custom {
     display: block;
 }
 
@@ -478,7 +504,8 @@ input[type="range"]::-webkit-slider-thumb {
     display: inline-block;
     width: 48px;
     height: 26px;
-    flex-shrink: 0; /* 🚀 PREVENTS LONG TEXT FROM SQUISHING THE TOGGLE */
+    flex-shrink: 0;
+    /* 🚀 PREVENTS LONG TEXT FROM SQUISHING THE TOGGLE */
 }
 
 .switch input {
@@ -953,19 +980,24 @@ body:has(.label-disabled) .eq-control label {
     filter: none !important;
 }
 
-/* 1b. Section Titles*/
+/* 1b. Section Titles & Multipurpose Viewport */
 body:has(.label-disabled) .section-title {
     color: var(--primary) !important;
-    opacity: 0.93 !important;
+    opacity: 0.865 !important;
     cursor: not-allowed !important;
     pointer-events: auto !important;
+    filter: none !important;
+}
+
+body:has(.label-disabled) .header-viewport {
+    opacity: 0.91 !important;
     filter: none !important;
 }
 
 /* 1c. Value Display*/
 body:has(.label-disabled) .value-display {
     color: var(--text-primary) !important;
-    opacity: 0.89 !important;
+    opacity: 0.9 !important;
     cursor: not-allowed !important;
     pointer-events: auto !important;
     filter: none !important;
@@ -1137,7 +1169,8 @@ body:not(.custom-theme) #mainToggleContainer.toggle-muted {
     color: var(--primary) !important;
     transition: color 0.2s ease;
     filter: none;
-    flex-shrink: 0; /* 🚀 Keeps icons perfectly square */
+    flex-shrink: 0;
+    /* 🚀 Keeps icons perfectly square */
 }
 
 .text-button svg {

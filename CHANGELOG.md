@@ -1,6 +1,17 @@
 # Changelog
 
-All notable changes to the "Chrome EQ Boost" extension will be documented in this file.
+All notable changes to the "Heliosphere - EQ & Volume Boost" extension will be documented in this file.
+
+## [2.2.0] - 2026-12-05
+
+### 🎨 Rebrand & Visual Identity
+- **Official Rebrand to Heliosphere:** Rebranded the extension across the manifest, UI surfaces, and all 28 supported locales to **Heliosphere - EQ & Volume Boost**.
+- **Redesigned Icon Suite:** Shipped a brand-new set of crisp, high-contrast extension icons (`icon16.png`, `icon48.png`, `icon128.png`) and a sharper `logo-horizontal.png` featuring refined ring geometry and atmospheric depth.
+- **Theme-Adaptive Vector Header:** Replaced the single static header image with `logo-horizontal.png` for Light and Dark modes, paired with a 1:1 scale-matched inline `<svg>` in Custom Theme mode that dynamically adapts to the active `--primary` accent color.
+
+### 💄 UI Polish & Initialization Fixes
+- **Zero-Flicker Startup Paint:** Eliminated a DOM paint race condition where `"Extension enabled"` briefly flashed on popup open. Removed hardcoded HTML fallback text and `data-i18n` overwrites on `.toggle-label`, hydrating the toggle state, label, and reset button synchronously at `0ms` from `localStorage`.
+- **Unified Power-State Transitions:** Hooked the `.header-viewport` logo container into the centralized disabled state (`0.91` opacity with `0.3s` ease transitions) and tuned section title/value opacities so both the PNG and custom SVG fade in lockstep with the rest of the controls.
 
 ## [2.1.2] - 2026-10-23
 

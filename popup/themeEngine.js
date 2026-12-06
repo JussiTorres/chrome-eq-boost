@@ -1,5 +1,5 @@
 /**
- * Chrome EQ & Volume Boost
+ * Heliosphere
  * Copyright (c) 2025-2026 Jussi Torres
  * Licensed under the MIT License.
  *
@@ -75,6 +75,7 @@ export const themeEngine = {
         body.classList.remove('dark-mode', 'custom-theme', 'default-theme');
 
         if (mode === 'custom' && t) {
+            try { localStorage.setItem("syncCustomTheme", JSON.stringify({ enabled: true, accent: t.accentColor })); } catch (e) { }
             body.classList.add('custom-theme');
 
             root.style.setProperty('--bg-body', t.bgBody);
@@ -114,11 +115,13 @@ export const themeEngine = {
             root.style.setProperty('--text-button', getContrastColor(t.accentColor, t.bgBody, '#ffffff'));
 
         } else if (mode === 'dark') {
+            try { localStorage.setItem("syncCustomTheme", JSON.stringify({ enabled: false })); } catch (e) { }
             body.classList.add('dark-mode');
             root.style.removeProperty('--text-button');
             root.style.removeProperty('--border-preset');
             root.style.removeProperty('--shadow-preset');
         } else {
+            try { localStorage.setItem("syncCustomTheme", JSON.stringify({ enabled: false })); } catch (e) { }
             body.classList.add('default-theme');
             root.style.removeProperty('--text-button');
             root.style.removeProperty('--border-preset');

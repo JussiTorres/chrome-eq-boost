@@ -1,4 +1,4 @@
-# Chrome EQ & Volume Boost 🎧
+# Heliosphere - EQ & Volume Boost 🎧
 
 *One world in perfect harmony.*
 
@@ -23,13 +23,15 @@ A professional-grade, privacy-focused audio suite for Chrome. Boost your volume 
 
 - **EQ Preset Management System:** Save, load, and manage custom equalizer profiles seamlessly alongside an expansive built-in library of genre-specific presets (including Reggaeton, House, Post-Punk, and Phonk).
 - **Custom Theme Editor:** Create and save your own UI designs with a professional **3-color picker system**.
+- **Theme-Adaptive Brand Header:** Features a crisp horizontal logo in Light and Dark modes paired with a 1:1 scale-matched vector in Custom Themes that dynamically adapts to your active accent color.
 - **Dynamic Contrast Engine:** Intelligent UI logic that automatically adjusts text color (Black/White) and makes the Reset button a chameleon that adapts to your chosen accent colors.
-- **Unified "Light-Up" Logic:** Smart state management via CSS `:has()` that strictly binds disabled states and opacity fades to logical UI locks.
+- **Unified "Light-Up" Logic:** Smart state management via CSS `:has()` that strictly binds disabled states and opacity fades across the entire interface—including the brand header—to logical UI locks.
 - **Anti-Flicker Marquee Mode:** A scrolling "ticker" display for song titles featuring in-place DOM updates for perfectly seamless track transitions.
 - **Dark Mode:** Persistent, high-integrity dark theme for late-night sessions.
 
 ### 🧠 Intelligent Audio Engine
 
+- **Zero-Flicker Initialization:** Synchronous `0ms` hydration of themes, sliders, and localized state labels eliminates initial DOM paint race conditions on popup open.
 - **Conflict Resolution Engine:** Gracefully detects `tabCapture` API lockouts and blocked audio streams, providing immediate visual feedback and locking UI states without freezing the extension.
 - **Fused RTL Engine:** Full layout parity for Right-To-Left languages featuring dynamic document-level mirroring and pixel-perfect icon alignments.
 - **Stale UI Teardown:** Aggressive `unload` event listeners automatically clear transient states (like open preset decks) from memory when the popup closes.
@@ -85,7 +87,7 @@ The most secure and easiest method:
 
 ## ☕ Support the Developer
 
-**Chrome EQ Boost** is free and open-source. If it improves your daily browsing, consider supporting its maintenance!
+**Heliosphere** is free and open-source. If it improves your daily browsing, consider supporting its maintenance!
 
 [<img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="180">](https://buymeacoffee.com/jussitorres)
 
