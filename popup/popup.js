@@ -1,5 +1,5 @@
 /**
- * Chrome EQ & Volume Boost
+ * Heliosphere
  * Copyright (c) 2025-2026 Jussi Torres
  * Licensed under the MIT License.
  *
@@ -48,8 +48,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    // 0ms Synchronous Dark Mode Lock
-    if (localStorage.getItem("syncDarkMode") === "true") {
+    // 0ms Synchronous Theme Lock (Custom > Dark > Default)
+    let isCachedCustom = false;
+    try {
+        const cachedCustom = JSON.parse(localStorage.getItem("syncCustomTheme"));
+        if (cachedCustom?.enabled && cachedCustom.accent) {
+            isCachedCustom = true;
+            document.body.classList.add('custom-theme');
+            document.documentElement.style.setProperty('--primary', cachedCustom.accent);
+        }
+    } catch (e) { }
+
+    if (!isCachedCustom && localStorage.getItem("syncDarkMode") === "true") {
         document.body.classList.add('dark-mode');
     }
 
@@ -57,10 +67,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (result.customThemeEnabled && result.customTheme) {
             themeEngine.apply('custom', result.customTheme);
         } else if (result.darkMode) {
+            document.body.classList.remove('custom-theme');
             document.body.classList.add('dark-mode');
             try { localStorage.setItem("syncDarkMode", "true"); } catch (e) { }
         } else {
-            document.body.classList.remove('dark-mode');
+            document.body.classList.remove('custom-theme', 'dark-mode');
             try { localStorage.setItem("syncDarkMode", "false"); } catch (e) { }
         }
     });
@@ -120,6 +131,22 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (presetText && cachedAudio.activePresetTitle) {
             presetText.textContent = cachedAudio.activePresetTitle;
             presetText.removeAttribute("data-i18n");
+        }
+    }
+
+    const earlyToggleEl = document.getElementById("toggleEnabled");
+    const earlyToggleLabel = document.querySelector(".toggle-label");
+    const earlyReset = document.getElementById("resetButton");
+
+    if (earlyToggleEl) earlyToggleEl.checked = cachedEnabled;
+    if (earlyReset) earlyReset.disabled = !cachedEnabled;
+    if (earlyToggleLabel) {
+        if (cachedEnabled) {
+            earlyToggleLabel.textContent = localStorage.getItem("syncEnabledLabel") || "Extension Enabled";
+            earlyToggleLabel.classList.add("label-enabled");
+        } else {
+            earlyToggleLabel.textContent = localStorage.getItem("syncDisabledLabel") || "Extension disabled";
+            earlyToggleLabel.classList.add("label-disabled");
         }
     }
 
@@ -670,7 +697,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    function refreshUI() {
+    async function refreshUI() {
         // Guard: If currently in tab conflict mode, preserve the Take Over button & conflict state
         if (container && container.classList.contains("conflict")) {
             if (takeOverBtn) {
@@ -680,12 +707,19 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
+        const isCurrentEnabled = earlyToggle.checked;
+
+        // If disabled, update labels & localStorage caches immediately without waiting on offscreen ping
+        if (!isCurrentEnabled) {
+            await uiStatus.update(false, false);
+            return;
+        }
+
         safeSend({ type: "TARGET_OFFSCREEN_PING" }, async (res) => {
-            const isCurrentEnabled = earlyToggle.checked;
-            if (isCurrentEnabled && res && res.success) {
+            if (earlyToggle.checked && res && res.success) {
                 await uiStatus.update(true, true, res.audioDetected, isMarqueeEnabled);
             } else {
-                await uiStatus.update(false, isCurrentEnabled);
+                await uiStatus.update(false, earlyToggle.checked);
             }
         });
     }

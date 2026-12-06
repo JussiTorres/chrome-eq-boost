@@ -1,5 +1,5 @@
 /**
- * Chrome EQ & Volume Boost
+ * Heliosphere
  * Copyright (c) 2025-2026 Jussi Torres
  * Licensed under the MIT License.
  *
